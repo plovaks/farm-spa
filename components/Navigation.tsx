@@ -1,8 +1,8 @@
 import { NavLink } from "react-router-dom"
 export default function Navigation(){
     return (
-        <nav>
-            <ul>
+        <nav className="py-[2rem]">
+            <ul className="flex gap-[2.5rem] justify-end">
                 <li>
                     <NavLink to="/" className={({isActive}) => (isActive ? "font-bold underline" : "")}> 
                         Home

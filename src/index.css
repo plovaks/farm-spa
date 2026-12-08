@@ -1,3 +1,6 @@
 @import "tailwindcss";
 
-
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: Georgia, serif;
+}
