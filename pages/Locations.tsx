@@ -1,8 +1,12 @@
 import { useGetGroceriesQuery, useGetLocationsQuery } from "../src/store/productsApi"
 import { useState } from "react";
 import { TitleSortOrder } from "../types";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../src/store/cartSlice";
 
 export default function Locations(){
+    const dispatch = useDispatch();
+
     const [sortType, setSortType] = useState<TitleSortOrder>('all');
 
     const {data: products, isLoading, isError} = useGetGroceriesQuery({
@@ -68,7 +72,13 @@ export default function Locations(){
                                         <h2 className="font-medium text-2xl"> {product.title}</h2>
                                         <p className="font-medium text-xl text-[#9C9C9C]">{locations?.[index]?.city}</p>
                                     </div>
-                                    <button className="border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[2.5rem] font-medium cursor-pointer">Shop</button>
+                                    <button 
+                                        className="border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[2.5rem] font-medium cursor-pointer"
+                                        onClick={() => dispatch(addToCart(product))}
+                                        disabled={product.stock === 0}
+                                    >
+                                        Shop
+                                    </button>
                                 </div>
                                 
                             </div>
