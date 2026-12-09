@@ -3,7 +3,8 @@ export type Product = {
     title:string,
     description: string,
     price:number,
-    images:string[]
+    images:string[],
+    stock: number
 }
 
 export type ProductResponse = {
@@ -37,4 +38,15 @@ export type UserResponse = {
     total:number, 
     skip:number,
     limit:number
+}
+
+export type TitleSortOrder = 'all' | 'asc' | 'desc';
+
+export type GetGroceriesParams = {
+    limit?: number,
+    sortType?: TitleSortOrder
+}
+
+export type CartItem = Product & {
+    quantity:number
 }

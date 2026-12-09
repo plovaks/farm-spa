@@ -1,13 +1,18 @@
 import { useGetGroceriesQuery, useGetLocationsQuery } from "../src/store/productsApi"
-
+import { useState } from "react";
+import { TitleSortOrder } from "../types";
 
 export default function Locations(){
-    const {data: products, isLoading, isError} = useGetGroceriesQuery(10);
+    const [sortType, setSortType] = useState<TitleSortOrder>('all');
+
+    const {data: products, isLoading, isError} = useGetGroceriesQuery({
+        limit:10,
+        sortType
+    });
+
     const {data: locations} = useGetLocationsQuery(10);
 
     const points = locations?.map((loc) => `${loc.lng},${loc.lat},pm2gnm`).join("~");
-
-
     const mapUrl = `https://static-maps.yandex.ru/v1?lang=ru_RU&pt=${points}&apikey=${process.env.YANDEX_API_KEY}`;
     
     if (isLoading) {
@@ -27,7 +32,21 @@ export default function Locations(){
            <div className="flex gap-[6rem] justify-center">
                 <div>
                     <div className="flex items-center justify-between mb-[1rem]">
-                        <p>Sort by All</p>
+                        <div>
+                            <label>Sort by 
+                                <select 
+                                    id="sort" 
+                                    className="font-medium "
+                                    value={sortType}
+                                    onChange={(e) => setSortType(e.target.value as TitleSortOrder)}
+                                    >
+                                    <option value="all">All</option>
+                                    <option value="asc">Ascending order</option>
+                                    <option value="desc">Descending order</option>
+                                </select>
+                            </label>
+                        </div>
+                        
                         <p className="flex gap-[1rem] items-center border p-[10px] rounded-xl">
                             Filter
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

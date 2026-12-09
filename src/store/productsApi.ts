@@ -1,12 +1,17 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { Product, ProductResponse, ProductWithCity, UserResponse, LocationItem } from "../../types";
+import type { Product, ProductResponse, UserResponse, LocationItem, GetGroceriesParams } from "../../types";
 
 export const productApi = createApi({
     reducerPath: 'productApi',
     baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com/' }),
     endpoints: (builder) => ({
-    getGroceries: builder.query<Product[], number | void>({
-      query: (limit = 3) => `products/category/groceries?limit=${limit}`,
+    getGroceries: builder.query<Product[], GetGroceriesParams | void>({
+      query: ({limit = 3, sortType = 'all'} = {}) => {
+        if (sortType === 'all'){
+          return `products/category/groceries?limit=${limit}`
+        }
+        return `products/category/groceries?limit=${limit}&sortBy=title&order=${sortType}`
+      },
       transformResponse: (response: ProductResponse) => response.products,
     }),
     getLocations: builder.query<LocationItem[], number | void>({
