@@ -9,7 +9,7 @@ export default function Layout(){
     const isHome = pathname === '/';
 
     return(
-        <div className={`min-h-screen flex flex-col ${isHome ? "bg-[#F0FEE2]" : ""} px-[5rem]` }>
+        <div className={`py-[1rem] min-h-screen flex flex-col ${isHome ? "bg-[#F0FEE2]" : ""} px-[5rem]` }>
             <header>
                 <Navigation/>
             </header>
