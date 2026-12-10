@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import type  {CartItem, Product}  from '../../types';
+import type  {CartItem, ProductWithLocation}  from '../../types';
 
 
 
@@ -9,7 +9,7 @@ const cartSlice = createSlice({
     name: "cart",
     initialState,
     reducers:{
-        addToCart: (state, action: PayloadAction<Product>) => {
+        addToCart: (state, action: PayloadAction<ProductWithLocation>) => {
             const exsistingItem = state.find((item) => item.id === action.payload.id);
 
             if (exsistingItem){

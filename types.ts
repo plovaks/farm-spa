@@ -1,3 +1,10 @@
+export type LocationItem = {
+    city:string,
+    lat:number,
+    lng:number,
+    country:string
+}
+
 export type Product = {
     id: number,
     title:string,
@@ -7,7 +14,7 @@ export type Product = {
     stock: number,
     meta: {
         updatedAt:string,
-    }
+    },
 }
 
 export type ProductResponse = {
@@ -17,16 +24,11 @@ export type ProductResponse = {
     limit:number
 }
 
-export type ProductWithCity =  Product & {
-    city:string
+
+export type ProductWithLocation = Product & {
+    location?: LocationItem
 }
 
-export type LocationItem = {
-    city:string,
-    lat:number,
-    lng:number,
-    country:string
-}
 
 export type UserResponse = {
     users:{
@@ -57,6 +59,6 @@ export type GetGroceriesParams = {
     dateFilter?: DateFilter,
 }
 
-export type CartItem = Product & {
+export type CartItem = ProductWithLocation & {
     quantity:number
 }
