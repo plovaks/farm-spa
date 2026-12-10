@@ -21,7 +21,8 @@ export type ProductWithCity =  Product & {
 export type LocationItem = {
     city:string,
     lat:number,
-    lng:number
+    lng:number,
+    country:string
 }
 
 export type UserResponse = {
@@ -29,6 +30,7 @@ export type UserResponse = {
         id:number,
         address: {
             city: string,
+            country:string,
             coordinates:{
                 lat:number,
                 lng:number
@@ -42,9 +44,11 @@ export type UserResponse = {
 
 export type TitleSortOrder = 'all' | 'asc' | 'desc';
 
+
 export type GetGroceriesParams = {
     limit?: number,
-    sortType?: TitleSortOrder
+    sortType?: TitleSortOrder,
+    search?: string
 }
 
 export type CartItem = Product & {

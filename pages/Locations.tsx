@@ -1,5 +1,5 @@
 import { useGetGroceriesQuery, useGetLocationsQuery } from "../src/store/productsApi"
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { TitleSortOrder } from "../types";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../src/store/cartSlice";
@@ -8,6 +8,16 @@ export default function Locations(){
     const dispatch = useDispatch();
 
     const [sortType, setSortType] = useState<TitleSortOrder>('all');
+    const [search, setSearch] = useState<string>('');
+    const inputRef= useRef<HTMLInputElement>(null);
+
+    const handleSearchClick = () => {
+        setSearch(inputRef?.current?.value ?? '');
+    }
+
+    const handleChangeSearch = (e:React.ChangeEvent<HTMLInputElement>) => {
+        setSearch(e.target.value);
+    }
 
     const {data: products, isLoading, isError} = useGetGroceriesQuery({
         limit:10,
@@ -16,7 +26,26 @@ export default function Locations(){
 
     const {data: locations} = useGetLocationsQuery(10);
 
-    const points = locations?.map((loc) => `${loc.lng},${loc.lat},pm2gnm`).join("~");
+    const combinedItems = products?.map((product, index) => ({
+        ...product,
+        location: locations?.[index]
+    })) ?? [];
+
+    const query = search.trim().toLowerCase();
+
+    const filteredItems = combinedItems.filter((item) => {
+        if (!query) return true;
+
+        const matchTitle = item.title.toLowerCase().includes(query);
+        const matchCity = item.location?.city.toLowerCase().includes(query);
+        const matchCountry = item.location?.country.toLowerCase().includes(query);
+
+        return matchTitle || matchCity || matchCountry;
+    })
+
+    const points = filteredItems.filter((item) => item.location).map((item) => `${item.location!.lng},${item.location!.lat},pm2gnm`).join("~");
+
+    
     const mapUrl = `https://static-maps.yandex.ru/v1?lang=ru_RU&pt=${points}&apikey=${process.env.YANDEX_API_KEY}`;
     
     if (isLoading) {
@@ -26,12 +55,35 @@ export default function Locations(){
     if (isError) {
         return <p className="text-center text-red-600 mt-10">Failed to load locations</p>;
     }
+
+
     return(
         <>
            <div className="flex flex-col items-center justify-center gap-[3.5rem]">
-                <h1 className="font-normal">Locations</h1>
-                <input type="text" />
-           </div>
+                <div className="w-full max-w-4xl mb-[3.4rem] mt-[5rem]">
+                    <h1 className="font-normal font-serif text-[#353640] text-[4rem] text-center mb-[3.1rem]">Locations</h1>
+                    <div className="flex items-center justify-between gap-2 w-full bg-[#EAEAEA] p-[0.6rem] rounded-3xl">
+                        <div className="flex flex-1 items-center gap-[0.8rem] p-[0.6rem] font-sans text-[#000000] font-normal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0">
+                                <path d="M18.6354 18.6349L14.4969 14.4891L18.6354 18.6349ZM16.7903 8.94839C16.7903 11.0281 15.9642 13.0226 14.4936 14.4931C13.0231 15.9637 11.0286 16.7898 8.94888 16.7898C6.86919 16.7898 4.87469 15.9637 3.40413 14.4931C1.93357 13.0226 1.10742 11.0281 1.10742 8.94839C1.10742 6.86871 1.93357 4.8742 3.40413 3.40364C4.87469 1.93308 6.86919 1.10693 8.94888 1.10693C11.0286 1.10693 13.0231 1.93308 14.4936 3.40364C15.9642 4.8742 16.7903 6.86871 16.7903 8.94839V8.94839Z" strokeWidth="2.21406" strokeLinecap="round" stroke="black"/>
+                            </svg>
+                            <input 
+                                type="text" 
+                                ref={inputRef}
+                                placeholder="Search by city, country, title"
+                                className="w-full bg-transparent outline-none"
+                            />
+                        </div>
+                        <button    
+                            className="bg-[#68D017] rounded-2xl px-[2.5rem] py-[1rem] text-[#FFFFFF] cursor-pointer"
+                            onClick={handleSearchClick}
+                        >
+                                Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
 
            <div className="flex gap-[6rem] justify-center">
                 <div>
@@ -61,7 +113,7 @@ export default function Locations(){
                         </p>
                     </div>
                     <div className="flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem]">
-                        {products?.map((product, index) => (
+                        {filteredItems?.map((product) => (
                             <div key={product.id}>
                                 <img 
                                     src={product.images[0]}
@@ -70,7 +122,7 @@ export default function Locations(){
                                 <div className="flex items-end justify-between mt-[1.5rem]">
                                     <div>
                                         <h2 className="font-medium text-2xl"> {product.title}</h2>
-                                        <p className="font-medium text-xl text-[#9C9C9C]">{locations?.[index]?.city}</p>
+                                        <p className="font-medium text-xl text-[#9C9C9C]">{product?.location?.city}</p>
                                     </div>
                                     <button 
                                         className="border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[2.5rem] font-medium cursor-pointer"
