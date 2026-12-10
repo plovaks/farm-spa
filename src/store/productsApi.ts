@@ -1,16 +1,27 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { Product, ProductResponse, UserResponse, LocationItem, GetGroceriesParams } from "../../types";
+import type { Product, ProductResponse, UserResponse, LocationItem, GetGroceriesParams, DateFilter } from "../../types";
 
 export const productApi = createApi({
     reducerPath: 'productApi',
     baseQuery: fetchBaseQuery({ baseUrl: 'https://dummyjson.com/' }),
     endpoints: (builder) => ({
     getGroceries: builder.query<Product[], GetGroceriesParams | void>({
-      query: ({limit = 3, sortType = 'all', search = ''} = {}) => {
-        if (sortType === 'all'){
-          return `products/category/groceries?limit=${limit}`
+      query: ({limit = 3, sortType = 'all', dateFilter= 'all'} = {}) => {
+        const params = new URLSearchParams();
+        params.set('limit', String(limit));
+
+        if (sortType !== 'all'){
+          params.set('sortBy', 'title');
+          params.set('order', sortType);
         }
-        return `products/category/groceries?limit=${limit}&sortBy=title&order=${sortType}`
+
+        if (dateFilter === 'new'){
+          params.set('modifiedAfter', '2026-08-01T00:00:00Z');
+        }else if ( dateFilter === 'old'){
+          params.set('modifiedBefore', '2026-08-01T00:00:00Z')
+        }
+
+        return `products/category/groceries?${params.toString()}`
       },
       transformResponse: (response: ProductResponse) => response.products,
     }),

@@ -4,7 +4,10 @@ export type Product = {
     description: string,
     price:number,
     images:string[],
-    stock: number
+    stock: number,
+    meta: {
+        updatedAt:string,
+    }
 }
 
 export type ProductResponse = {
@@ -44,11 +47,14 @@ export type UserResponse = {
 
 export type TitleSortOrder = 'all' | 'asc' | 'desc';
 
+export type DateFilter = 'all' | 'new' | 'old';
+
 
 export type GetGroceriesParams = {
     limit?: number,
     sortType?: TitleSortOrder,
-    search?: string
+    search?: string,
+    dateFilter?: DateFilter,
 }
 
 export type CartItem = Product & {
