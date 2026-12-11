@@ -19,7 +19,7 @@ export default function Shop(){
     return (
         <>
 
-            <div className="flex justify-end items-center gap-[2rem]">
+            <div className="flex justify-end items-center gap-[2rem] py-[2rem] my-[1rem]">
                 <div>
                     <label>Sort by
                         <select 
