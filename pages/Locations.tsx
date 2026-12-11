@@ -1,11 +1,13 @@
 import { useGetGroceriesQuery, useGetLocationsQuery } from "../src/store/productsApi"
 import { useState, useRef } from "react";
 import { TitleSortOrder, DateFilter } from "../types";
-import { useDispatch } from "react-redux";
-import { addToCart } from "../src/store/cartSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../src/store/store";
+import { addToCart, incrementQuantity, decrementQuantity } from "../src/store/cartSlice";
 
 export default function Locations(){
     const dispatch = useDispatch();
+    const cart = useSelector((state:RootState) => state.cart)
 
     const [sortType, setSortType] = useState<TitleSortOrder>('all');
     const [filterType, setFilterType] = useState<DateFilter>('all');
@@ -128,7 +130,9 @@ export default function Locations(){
                         
                     </div>
                     <div className="flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem]">
-                        {filteredItems?.map((product) => (
+                        {filteredItems?.map((product) => {
+                            const cartItem = cart.find((item) => item.id === product.id)
+                            return (
                             <div key={product.id}>
                                 <img 
                                     src={product.images[0]}
@@ -139,17 +143,38 @@ export default function Locations(){
                                         <h2 className="font-medium text-2xl"> {product.title}</h2>
                                         <p className="font-medium text-xl text-[#9C9C9C]">{product?.location?.city}</p>
                                     </div>
-                                    <button 
-                                        className="border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[2.5rem] font-medium cursor-pointer"
-                                        onClick={() => dispatch(addToCart(product))}
-                                        disabled={product.stock === 0}
-                                    >
-                                        Shop
-                                    </button>
+                                    {!cartItem ? (
+                                        <button 
+                                            className="border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[2.5rem] font-medium cursor-pointer"
+                                            onClick={() => dispatch(addToCart(product))}
+                                            disabled={product.stock === 0}
+                                        >
+                                            Shop
+                                        </button>
+                                    ) : (
+                                        <div className="flex items-center gap-[1rem] border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[1.2rem] font-medium">
+                                            <button
+                                                className="cursor-pointer px-1 text-lg"
+                                                onClick={() => dispatch(decrementQuantity(product.id))}
+                                            >
+                                                -
+                                            </button>
+                                            <span>{cartItem.quantity}</span>
+                                            <button
+                                                className="cursor-pointer px-1 text-lg disabled:opacity-40"
+                                                onClick={() => dispatch(incrementQuantity(product.id))}
+                                                disabled={cartItem.quantity >= product.stock}
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                    )
+                                    }
+                                    
                                 </div>
                                 
                             </div>
-                        ))}
+                        )})}
                     </div>
                 </div>
 
