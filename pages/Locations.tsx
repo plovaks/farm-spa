@@ -1,7 +1,7 @@
 import { useGetGroceriesQuery, useGetLocationsQuery } from "../src/store/productsApi"
 import { useState, useRef } from "react";
 import { TitleSortOrder, DateFilter } from "../types";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { addToCart } from "../src/store/cartSlice";
 
 export default function Locations(){
@@ -112,16 +112,17 @@ export default function Locations(){
                                     <path d="M13.6907 18.8898C13.3107 18.8898 12.9507 18.7497 12.6907 18.4897C12.3807 18.1797 12.2407 17.7297 12.3107 17.2597L12.5007 15.9097C12.5507 15.5597 12.7607 15.1497 13.0107 14.8997L16.5506 11.3597C17.0306 10.8797 17.5007 10.6297 18.0107 10.5797C18.6307 10.5197 19.2507 10.7797 19.8307 11.3597C20.4107 11.9397 20.6706 12.5497 20.6106 13.1797C20.5606 13.6797 20.3007 14.1598 19.8307 14.6398L16.2906 18.1797C16.0406 18.4297 15.6207 18.6397 15.2707 18.6897L13.9206 18.8797C13.8406 18.8897 13.7707 18.8898 13.6907 18.8898ZM18.1807 12.0597C18.1707 12.0597 18.1607 12.0597 18.1507 12.0597C18.0107 12.0697 17.8206 12.1897 17.6106 12.4097L14.0707 15.9498C14.0407 15.9798 13.9907 16.0797 13.9907 16.1197L13.8107 17.3697L15.0607 17.1897C15.1007 17.1797 15.2006 17.1297 15.2306 17.0997L18.7707 13.5597C18.9807 13.3497 19.1107 13.1597 19.1207 13.0197C19.1407 12.8197 18.9407 12.5797 18.7707 12.4097C18.6107 12.2497 18.3807 12.0597 18.1807 12.0597Z" fill="black"/>
                                     <path d="M18.7897 15.3603C18.7197 15.3603 18.6498 15.3503 18.5898 15.3303C17.2698 14.9603 16.2197 13.9103 15.8497 12.5903C15.7397 12.1903 15.9697 11.7803 16.3697 11.6603C16.7697 11.5503 17.1797 11.7803 17.2897 12.1803C17.5197 13.0003 18.1697 13.6503 18.9897 13.8803C19.3897 13.9903 19.6198 14.4103 19.5098 14.8103C19.4198 15.1503 19.1197 15.3603 18.7897 15.3603Z" fill="black"/>
                                 </svg>
+                                <select 
+                                    id="filter"
+                                    value={filterType}
+                                    onChange={(e) => setFilterType(e.target.value as DateFilter)}
+                                >
+                                    <option value="all">All</option>
+                                    <option value="new">New</option>
+                                    <option value="old">Old</option>
+                                </select>
                             </p>
-                            <select 
-                                id="filter"
-                                value={filterType}
-                                onChange={(e) => setFilterType(e.target.value as DateFilter)}
-                            >
-                                <option value="all">All</option>
-                                <option value="new">New</option>
-                                <option value="old">Old</option>
-                            </select>
+                            
                         </label>
                         
                         
