@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { Product, ProductResponse, UserResponse, LocationItem, GetGroceriesParams, DateFilter } from "../../types";
+import type { Product, ProductResponse, UserResponse, LocationItem, GetGroceriesParams } from "../../types";
 
 export const productApi = createApi({
     reducerPath: 'productApi',

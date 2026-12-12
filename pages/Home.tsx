@@ -3,20 +3,34 @@ import { useGetGroceriesQuery } from "../src/store/productsApi"
 import { Product } from '../types';
 
 export default function Home(){
-    const {data: products, isLoading, isError} = useGetGroceriesQuery(3);
-    
+    const {data: products, isLoading, isError, refetch} = useGetGroceriesQuery({limit:3});
 
     return(
         <div className="bg-[#F0FEE2]">
             <div className="mx-auto flex flex-col justify-center items-center max-w-[67rem] gap-[5rem] text-center">
                 <h1 className="font-normal text-6xl font-serif text-[#353640]">Rent your own field, invest in farming, and grow your own vegetables</h1>
-                <button className="bg-[#68D017] py-[1rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer">Let’s start</button>
+                {/* <button className="bg-[#68D017] py-[1rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer">Let’s start</button> */}
+                
             </div>
 
             <div >
-                {isLoading && <p>Products loading</p>}
-                {isError && <p>Error</p>}
+                {isLoading && (
+                    <p className="text-center text-2xl text-[#353640] mt-[2rem]">
+                        Products are loading...
+                    </p>
+                )}
 
+                {isError && (
+                    <div className="flex flex-col items-center gap-[1rem] mt-[3rem]">
+                        <p className="text-xl text-red-600">Error loading products</p>
+                        <button
+                            onClick={refetch}
+                            className="bg-[#68D017] py-[1rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer"
+                        >
+                            Try again
+                        </button>
+                    </div>
+                )}
                 <div className="flex gap-[2.8rem] justify-center">
                     {products?.map(product => (
                         <div 

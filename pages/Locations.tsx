@@ -19,13 +19,21 @@ export default function Locations(){
     }
 
 
-    const {data: products, isLoading, isError} = useGetGroceriesQuery({
+    const {data: products, isLoading: isProductsLoading, isError:  isProductsError, refetch:refetchProducts} = useGetGroceriesQuery({
         limit:10,
         sortType,
         dateFilter:filterType
     });
 
-    const {data: locations} = useGetLocationsQuery(10);
+    const {data: locations, isLoading:isLocationsLoading, isError:isLocationsError, refetch:refetchLocations} = useGetLocationsQuery(10);
+
+    const isLoading = isProductsLoading || isLocationsLoading;
+    const isError = isProductsError || isLocationsError;
+
+    const handleRetry = () => {
+        if (isProductsError) refetchProducts();
+        if (isLocationsError) refetchLocations();
+    };
 
     const combinedItems = products?.map((product, index) => ({
         ...product,
@@ -85,7 +93,25 @@ export default function Locations(){
                 </div>
             </div>
 
+            {isLoading && (
+                <p className="text-center text-2xl text-[#353640] my-[3rem]">
+                    Loading locations...
+                </p>
+            )}
 
+            {isError && (
+                <div className="flex flex-col items-center gap-[1rem] my-[3rem]">
+                    <p className="text-xl text-red-600">Failed to load locations</p>
+                    <button
+                        onClick={handleRetry}
+                        className="bg-[#68D017] py-[0.8rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer"
+                    >
+                        Try again
+                    </button>
+                </div>
+            )}
+
+           {!isLoading && !isError && (
            <div className="flex gap-[6rem] justify-center">
                 <div>
                     <div className="flex items-center justify-between mb-[1rem]">
@@ -183,7 +209,7 @@ export default function Locations(){
                     )}
                 </div>
            </div>
-            
+           )}
 
 
         </>

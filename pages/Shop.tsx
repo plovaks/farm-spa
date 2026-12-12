@@ -5,10 +5,28 @@ import { Link } from "react-router-dom";
 
 export default function Shop(){
     const [showMap, setShowMap] = useState<boolean>(false);
+    const [isError, setIsError] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
     const { items, isEmpty, sortType, setSortType, filterType, setFilterType } = useCartItems();
     const points = items.filter((item) => item.location).map((item) => `${item.location!.lng},${item.location!.lat},pm2gnm`).join("~");
     const mapUrl = `https://static-maps.yandex.ru/v1?lang=ru_RU&pt=${points}&apikey=${process.env.YANDEX_API_KEY}`;
 
+     if (isError) {
+        return (
+            <div className="flex flex-col items-center justify-center gap-[1rem] my-[5rem] text-center">
+                <p className="text-xl text-red-600">Failed to load products</p>
+                <button
+                    onClick={() => {
+                        setIsError(false);
+                        setIsLoading(true);
+                    }}
+                    className="bg-[#68D017] py-[0.8rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer"
+                >
+                    Try again
+                </button>
+            </div>
+        );
+    }
     if (isEmpty){
         return (
             <div className="flex flex-col  gap-[2rem] text-center my-[2rem]">
@@ -22,7 +40,14 @@ export default function Shop(){
     }
     return (
        <>
-            <div className="flex justify-end items-center gap-[2rem] py-[2rem] my-[1rem]">
+            {isLoading && (
+                <p className="text-center text-2xl text-[#353640] my-[5rem]">
+                    Loading products...
+                </p>
+            )}
+
+            <div className={isLoading ? "hidden" : ""}>
+                <div className="flex justify-end items-center gap-[2rem] py-[2rem] my-[1rem]">
                 <div>
                     <label>
                         Sort by
@@ -71,53 +96,53 @@ export default function Shop(){
                     </svg>
                     {showMap ? "Hide map" : "Map"}
                 </button>
-            </div>
-
-            
-            <div className={showMap ? "flex gap-[6rem] justify-between items-start" : ""}>
-                <div
-                    className={
-                        showMap
-                            ? "flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem] w-[35rem] shrink-0"
-                            : "grid grid-cols-3 gap-[2rem]"
-                    }
-                >
-                    {items.map((product) => (
-                        <div key={product.id} className="bg-[#F1F1F1] rounded-2xl">
-                            <img
-                                src={product.images[0]}
-                                className="w-[15rem] justify-self-center"
-                            />
-                            <div className="p-[1.8rem] flex flex-col gap-[0.8rem]">
-                                <h2 className="font-medium text-[1.5rem]">{product.title}</h2>
-                                <p>{product?.location?.country}</p>
-                                <p>{product.description}</p>
-                                <p>Price: {product.price} $</p>
-                                <p>Quantity: {product.quantity}</p>
-                                <div className="flex mt-[0.8rem] gap-[0.8rem]">
-                                    <button className="cursor-pointer bg-transparent font-medium border-2 rounded-xl border-[#68D017] py-[0.8rem] px-[2rem]">
-                                        Invest
-                                    </button>
-                                    <button className="cursor-pointer text-[#68D017] bg-transparent border-none font-medium py-[1rem] px-[2rem]">
-                                        Reserve
-                                    </button>
+                 </div>
+                <div className={showMap ? "flex gap-[6rem] justify-between items-start" : ""}>
+                    <div
+                        className={
+                            showMap
+                                ? "flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem] w-[35rem] shrink-0"
+                                : "grid grid-cols-3 gap-[2rem]"
+                        }
+                    >
+                        {items.map((product) => (
+                            <div key={product.id} className="bg-[#F1F1F1] rounded-2xl">
+                                <img
+                                    src={product.images[0]}
+                                    className="w-[15rem] justify-self-center"
+                                />
+                                <div className="p-[1.8rem] flex flex-col gap-[0.8rem]">
+                                    <h2 className="font-medium text-[1.5rem]">{product.title}</h2>
+                                    <p>{product?.location?.country}</p>
+                                    <p>{product.description}</p>
+                                    <p>Price: {product.price} $</p>
+                                    <p>Quantity: {product.quantity}</p>
+                                    <div className="flex mt-[0.8rem] gap-[0.8rem]">
+                                        <button className="cursor-pointer bg-transparent font-medium border-2 rounded-xl border-[#68D017] py-[0.8rem] px-[2rem]">
+                                            Invest
+                                        </button>
+                                        <button className="cursor-pointer text-[#68D017] bg-transparent border-none font-medium py-[1rem] px-[2rem]">
+                                            Reserve
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
-                </div>
-
-                
-                {showMap && (
-                    <div className="shrink-0">
-                        {points ? (
-                            <img src={mapUrl} alt="Map" className="rounded-2xl" />
-                        ) : (
-                            <p className="text-gray-500">No coordinates</p>
-                        )}
+                        ))}
                     </div>
-                )}
+
+                    
+                    {showMap && (
+                        <div className="shrink-0">
+                            {points ? (
+                                <img src={mapUrl} alt="Map" className="rounded-2xl" />
+                            ) : (
+                                <p className="text-gray-500">No coordinates</p>
+                            )}
+                        </div>
+                    )}
+                </div>
             </div>
+            
         </>
     )
 }
