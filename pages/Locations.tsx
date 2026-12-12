@@ -18,9 +18,6 @@ export default function Locations(){
         setSearch(inputRef?.current?.value ?? '');
     }
 
-    const handleChangeSearch = (e:React.ChangeEvent<HTMLInputElement>) => {
-        setSearch(e.target.value);
-    }
 
     const {data: products, isLoading, isError} = useGetGroceriesQuery({
         limit:10,
