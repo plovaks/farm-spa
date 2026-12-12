@@ -15,7 +15,7 @@ export default function Locations(){
     const inputRef= useRef<HTMLInputElement>(null);
 
     const handleSearchClick = () => {
-        setSearch(inputRef?.current?.value ?? '');
+        setSearch((inputRef.current?.value ?? '').trim().slice(0, 50));
     }
 
 
@@ -56,21 +56,11 @@ export default function Locations(){
 
     
     const mapUrl = `https://static-maps.yandex.ru/v1?lang=ru_RU&pt=${points}&apikey=${process.env.YANDEX_API_KEY}`;
-    
-    if (isLoading) {
-        return <p className="text-center text-[#353640] mt-10">Loading locations...</p>;
-    }
-
-    if (isError) {
-        return <p className="text-center text-red-600 mt-10">Failed to load locations</p>;
-    }
-
-
     return(
         <>
            <div className="flex flex-col items-center justify-center gap-[3.5rem]">
-                <div className="w-full max-w-4xl mb-[3.4rem] mt-[5rem]">
-                    <h1 className="font-normal font-serif text-[#353640] text-[4rem] text-center mb-[3.1rem]">Locations</h1>
+                <div className="w-full max-w-4xl mb-[2rem] md:mb-[3.4rem] mt-[2rem] md:mt-[5rem] px-4">
+                    <h1 className="font-normal font-serif text-[#353640] text-[2.5rem] text-center mb-[3.1rem] md:text-[4rem] mb-[1.5rem] md:mb-[3.1rem]">Locations</h1>
                     <div className="flex items-center justify-between gap-2 w-full bg-[#EAEAEA] p-[0.6rem] rounded-3xl">
                         <div className="flex flex-1 items-center gap-[0.8rem] p-[0.6rem] font-sans text-[#000000] font-normal">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" className="shrink-0">
@@ -81,10 +71,11 @@ export default function Locations(){
                                 ref={inputRef}
                                 placeholder="Search by city, country, title"
                                 className="w-full bg-transparent outline-none"
+                                maxLength={50}
                             />
                         </div>
                         <button    
-                            className="bg-[#68D017] rounded-2xl px-[2.5rem] py-[1rem] text-[#FFFFFF] cursor-pointer"
+                            className="bg-[#68D017] rounded-2xl px-[1.2rem] md:px-[2.5rem] py-[1rem] text-[#FFFFFF] cursor-pointer"
                             onClick={handleSearchClick}
                         >
                                 Search
@@ -112,9 +103,9 @@ export default function Locations(){
             )}
 
            {!isLoading && !isError && (
-           <div className="flex gap-[6rem] justify-center">
+           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-[2rem] lg:gap-[6rem] justify-center px-4">
                 <div>
-                    <div className="flex items-center justify-between mb-[1rem]">
+                    <div className="flex flex-wrap items-center justify-between gap-[1rem] mb-[1rem]">
                         <div>
                             <label>Sort by 
                                 <select 
@@ -152,14 +143,14 @@ export default function Locations(){
                         
                         
                     </div>
-                    <div className="flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem]">
+                    <div className="flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem] w-full lg:w-auto">
                         {filteredItems?.map((product) => {
                             const cartItem = cart.find((item) => item.id === product.id)
                             return (
                             <div key={product.id}>
                                 <img 
                                     src={product.images[0]}
-                                    className="bg-[#F0FEE2] overflow-hidden h-[25rem]"
+                                    className="bg-[#F0FEE2] overflow-hidden w-full h-[16rem] md:h-[25rem] object-cover"
                                 />
                                 <div className="flex items-end justify-between mt-[1.5rem]">
                                     <div>
@@ -201,10 +192,11 @@ export default function Locations(){
                     </div>
                 </div>
 
-                <div>
+                <div className="w-full lg:w-auto">
                     {points && (
                         <img
                             src={mapUrl}
+                            className="w-full max-w-[450px] h-auto rounded-2xl mx-auto"
                         />
                     )}
                 </div>

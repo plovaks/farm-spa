@@ -7,8 +7,8 @@ export default function Home(){
 
     return(
         <div className="bg-[#F0FEE2]">
-            <div className="mx-auto flex flex-col justify-center items-center max-w-[67rem] gap-[5rem] text-center">
-                <h1 className="font-normal text-6xl font-serif text-[#353640]">Rent your own field, invest in farming, and grow your own vegetables</h1>
+            <div className="mx-auto flex flex-col justify-center items-center max-w-[67rem] gap-[5rem] text-center px-4">
+                <h1 className="font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#353640]">Rent your own field, invest in farming, and grow your own vegetables</h1>
                 {/* <button className="bg-[#68D017] py-[1rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer">Let’s start</button> */}
                 
             </div>
@@ -31,11 +31,11 @@ export default function Home(){
                         </button>
                     </div>
                 )}
-                <div className="flex gap-[2.8rem] justify-center">
+                <div className="flex flex-col md:flex-row items-center gap-[1.5rem] md:gap-[2.8rem] justify-center px-4 mt-[3rem] md:mt-[9rem]">
                     {products?.map(product => (
                         <div 
                             key={product.id}
-                            className="relative rounded-2xl overflow-hidden h-[23rem] bg-green-200 mt-[9rem]"
+                            className="relative rounded-2xl overflow-hidden h-[23rem] bg-green-200 w-full max-w-[22rem] md:w-auto md:max-w-none"
                         >
                             <img 
                                 src={product.images[0]}

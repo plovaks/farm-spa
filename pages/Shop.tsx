@@ -47,7 +47,7 @@ export default function Shop(){
             )}
 
             <div className={isLoading ? "hidden" : ""}>
-                <div className="flex justify-end items-center gap-[2rem] py-[2rem] my-[1rem]">
+                <div className="flex flex-wrap justify-center md:justify-end items-center gap-[1rem] md:gap-[2rem] py-[1rem] md:py-[2rem] my-[1rem]">
                 <div>
                     <label>
                         Sort by
@@ -97,27 +97,32 @@ export default function Shop(){
                     {showMap ? "Hide map" : "Map"}
                 </button>
                  </div>
-                <div className={showMap ? "flex gap-[6rem] justify-between items-start" : ""}>
+                <div className={showMap ? "flex flex-col lg:flex-row gap-[2rem] lg:gap-[6rem] justify-between items-start" : ""}>
                     <div
                         className={
                             showMap
-                                ? "flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem] w-[35rem] shrink-0"
-                                : "grid grid-cols-3 gap-[2rem]"
+                                ? "flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem] w-full lg:w-[35rem] lg:shrink-0"
+                                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[1.5rem] md:gap-[2rem]"
                         }
                     >
                         {items.map((product) => (
                             <div key={product.id} className="bg-[#F1F1F1] rounded-2xl">
                                 <img
                                     src={product.images[0]}
-                                    className="w-[15rem] justify-self-center"
+                                    className="w-[12rem] sm:w-[15rem] mx-auto block"
+                                    onLoad={() => setIsLoading(false)}
+                                    onError={() => {
+                                        setIsLoading(false);
+                                        setIsError(true);
+                                    }}
                                 />
-                                <div className="p-[1.8rem] flex flex-col gap-[0.8rem]">
+                                <div className="p-[1rem] md:p-[1.8rem] flex flex-col gap-[0.8rem]">
                                     <h2 className="font-medium text-[1.5rem]">{product.title}</h2>
                                     <p>{product?.location?.country}</p>
                                     <p>{product.description}</p>
                                     <p>Price: {product.price} $</p>
                                     <p>Quantity: {product.quantity}</p>
-                                    <div className="flex mt-[0.8rem] gap-[0.8rem]">
+                                    <div className="flex flex-wrap mt-[0.8rem] gap-[0.8rem]">
                                         <button className="cursor-pointer bg-transparent font-medium border-2 rounded-xl border-[#68D017] py-[0.8rem] px-[2rem]">
                                             Invest
                                         </button>
@@ -132,9 +137,9 @@ export default function Shop(){
 
                     
                     {showMap && (
-                        <div className="shrink-0">
+                        <div className="w-full lg:w-auto lg:shrink-0">
                             {points ? (
-                                <img src={mapUrl} alt="Map" className="rounded-2xl" />
+                                <img src={mapUrl} alt="Map" className="rounded-2xl w-full max-w-[450px] h-auto mx-auto" />
                             ) : (
                                 <p className="text-gray-500">No coordinates</p>
                             )}
