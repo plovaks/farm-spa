@@ -2,7 +2,7 @@
 import { useGetGroceriesQuery } from "../src/store/productsApi"
 import Loading from '../components/Loading';
 import ErrorComponent from '../components/ErrorComponent'
-
+import placeholder from "../src/assets/placeholder.png"
 
 export default function Home(){
     const {data: products, isLoading, isError, refetch} = useGetGroceriesQuery({limit:3});
@@ -28,7 +28,7 @@ export default function Home(){
                             className="relative rounded-2xl overflow-hidden h-[23rem] bg-green-200 w-full max-w-[22rem] md:w-auto md:max-w-none"
                         >
                             <img 
-                                src={product.images[0]}
+                                src={ product.images[0] ?? placeholder}
                                 alt={product.title}
                                 className="object-cover w-full h-full"
 

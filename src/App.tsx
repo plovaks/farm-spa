@@ -5,6 +5,7 @@ import Locations from "../pages/Locations"
 import Shop from "../pages/Shop"
 import Contacts from "../pages/Contacts"
 import Wallet from "../pages/Wallet"
+import NotFound from "../pages/NotFound"
 
 export default function App(){
     return (
@@ -17,6 +18,7 @@ export default function App(){
                 <Route path="/shop" element={<Shop/>}/>
                 <Route path="/wallet" element={<Wallet/>}/>
                 <Route path="/contacts" element={<Contacts/>}/>
+                <Route path="*" element={<NotFound/>}/>
             </Route>
         </Routes>
        </BrowserRouter>

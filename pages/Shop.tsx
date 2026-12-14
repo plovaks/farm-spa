@@ -2,14 +2,21 @@ import { useState } from "react";
 import type { TitleSortOrder, DateFilter } from "../types";
 import { useCartItems } from "../src/hooks/useCartItems";
 import { Link } from "react-router-dom";
+import Map from "../components/Map"
 import FilterIcon from "../components/icons/FilterIcon";
 import MapIcon from "../components/icons/MapIcon"
+import CartItem from "../components/CartItem"
+import { filtersArr, sortTypesArr } from '../data';
 
 export default function Shop(){
     const [showMap, setShowMap] = useState<boolean>(false);
     const { items, isEmpty, sortType, setSortType, filterType, setFilterType } = useCartItems();
     const points = items.filter((item) => item.location).map((item) => `${item.location!.lng},${item.location!.lat},pm2gnm`).join("~");
     const mapUrl = `https://static-maps.yandex.ru/v1?lang=ru_RU&pt=${points}&apikey=${process.env.YANDEX_API_KEY}`;
+    
+    const handleToggleMap = ( ) => {
+        setShowMap((prev) => !prev)
+    }
 
     if (isEmpty){
         return (
@@ -35,9 +42,9 @@ export default function Shop(){
                             value={sortType}
                             onChange={(e) => setSortType(e.target.value as TitleSortOrder)}
                         >
-                            <option value="all">All</option>
-                            <option value="asc">Ascending order</option>
-                            <option value="desc">Descending order</option>
+                            {sortTypesArr.map((sortType) => (
+                                <option key={sortType.value} value={sortType.value}>{sortType.name}</option>
+                            ))}
                         </select>
                     </label>
                 </div>
@@ -53,9 +60,9 @@ export default function Shop(){
                                 value={filterType}
                                 onChange={(e) => setFilterType(e.target.value as DateFilter)}
                             >
-                                <option value="all">All</option>
-                                <option value="new">New</option>
-                                <option value="old">Old</option>
+                                {filtersArr.map((filter) => (
+                                    <option key={filter.value} value={filter.value}>{filter.name}</option>
+                                ))}
                             </select>
                         </p>
                     </label>
@@ -63,7 +70,7 @@ export default function Shop(){
 
                 <button
                     className="flex items-center gap-[0.8rem] text-white bg-[#68D017] rounded-xl py-[0.8rem] px-[2rem] cursor-pointer"
-                    onClick={() => setShowMap((prev) => !prev)}
+                    onClick={handleToggleMap}
                 >
                     <MapIcon/>
                     {showMap ? "Hide map" : "Map"}
@@ -78,39 +85,16 @@ export default function Shop(){
                         }
                     >
                         {items.map((product) => (
-                            <div key={product.id} className="bg-[#F1F1F1] rounded-2xl">
-                                <img
-                                    src={product.images[0]}
-                                    className="w-[12rem] sm:w-[15rem] mx-auto block"
-                                />
-                                <div className="p-[1rem] md:p-[1.8rem] flex flex-col gap-[0.8rem]">
-                                    <h2 className="font-medium text-[1.5rem]">{product.title}</h2>
-                                    <p>{product?.location?.country}</p>
-                                    <p>{product.description}</p>
-                                    <p>Price: {product.price} $</p>
-                                    <p>Quantity: {product.quantity}</p>
-                                    <div className="flex flex-wrap mt-[0.8rem] gap-[0.8rem]">
-                                        <button className="cursor-pointer bg-transparent font-medium border-2 rounded-xl border-[#68D017] py-[0.8rem] px-[2rem]">
-                                            Invest
-                                        </button>
-                                        <button className="cursor-pointer text-[#68D017] bg-transparent border-none font-medium py-[1rem] px-[2rem]">
-                                            Reserve
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+                            <CartItem 
+                                key={product.id}
+                                product={product}
+                            />
                         ))}
                     </div>
 
                     
                     {showMap && (
-                        <div className="w-full lg:w-auto lg:shrink-0">
-                            {points ? (
-                                <img src={mapUrl} alt="Map" className="rounded-2xl w-full max-w-[450px] h-auto mx-auto" />
-                            ) : (
-                                <p className="text-gray-500">No coordinates</p>
-                            )}
-                        </div>
+                        <Map points={points} mapUrl={mapUrl}/>
                     )}
                 </div>
             </div>

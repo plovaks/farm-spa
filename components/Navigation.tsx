@@ -7,15 +7,7 @@ import { useState } from "react";
 import BottomArrowIcon from './icons/BottomArrowIcon';
 import CartIcon from './icons/CartIcon';
 import MenuIcon from './icons/MenuIcon';
-
-const navLinks = [
-    {to: '/', name: 'Home'},
-    {to: '/locations', name: 'Locations'},
-    {to: '/contacts', name: 'Contacts'},
-    {to: '/shop', name: 'Shop'},
-    {to: '/wallet', name: 'Wallet'}
-
-]
+import {navLinks} from "../data"
 
 export default function Navigation() {
     const cartItems = useSelector((state: RootState) => state.cart);
@@ -23,16 +15,24 @@ export default function Navigation() {
     const totalCount = cartItems.length;
     const { isLoading } = useGetGroceriesQuery();
 
+    const handleToggleMenu = () => {
+        setShowMenu((prev) => !prev);
+    }
+
+    const hideMenu = () => {
+        setShowMenu(false);
+    }
+
     return (
         <nav className="relative py-[2rem] flex justify-between md:justify-end gap-[1.5rem] md:gap-[2.5rem] items-center">
-            <div className="md:hidden cursor-pointer" onClick={() => setShowMenu((prev) => !prev)}>
+            <div className="md:hidden cursor-pointer" onClick={handleToggleMenu}>
                 <MenuIcon showMenu={showMenu}/>
             </div>
             {showMenu && (
                 <ul className="md:hidden absolute top-full left-0 w-full bg-white rounded-xl shadow-md flex flex-col gap-[1rem] py-[1rem] px-[1.5rem] z-50">
                     {navLinks.map((link) => (
                         <li key={link.name}>
-                            <Link to={link.to} onClick={() => setShowMenu(false)}>
+                            <Link to={link.to} onClick={hideMenu}>
                                 {link.name}
                             </Link>
                         </li>

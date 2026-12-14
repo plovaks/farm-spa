@@ -1,3 +1,18 @@
+export const filters = {
+    all: 'All',
+    new: 'New',
+    old: 'Old',
+} as const;
+
+export const sortTypes = {
+    all: 'All',
+    asc: 'Ascending order',
+    desc: 'Descending order',
+} as const;
+
+export type DateFilter = keyof typeof filters;       
+export type TitleSortOrder = keyof typeof sortTypes;
+
 export type LocationItem = {
     city:string,
     lat:number,
@@ -46,11 +61,6 @@ export type UserResponse = {
     skip:number,
     limit:number
 }
-
-export type TitleSortOrder = 'all' | 'asc' | 'desc';
-
-export type DateFilter = 'all' | 'new' | 'old';
-
 
 export type GetGroceriesParams = {
     limit?: number,

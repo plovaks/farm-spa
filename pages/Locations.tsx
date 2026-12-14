@@ -3,11 +3,13 @@ import { useState } from "react";
 import { TitleSortOrder, DateFilter } from "../types";
 import { useSelector } from "react-redux";
 import { RootState } from "../src/store/store";
+import Map from "../components/Map";
 import ProductItem from '../components/ProductItem'
 import Loading from "../components/Loading";
 import ErrorComponent from "../components/ErrorComponent";
 import Search from '../components/Search';
 import FilterItem from '../components/icons/FilterIcon';
+import { filtersArr, sortTypesArr } from '../data';
 
 export default function Locations(){
     const cart = useSelector((state:RootState) => state.cart)
@@ -82,9 +84,9 @@ export default function Locations(){
                                     value={sortType}
                                     onChange={(e) => setSortType(e.target.value as TitleSortOrder)}
                                     >
-                                    <option value="all">All</option>
-                                    <option value="asc">Ascending order</option>
-                                    <option value="desc">Descending order</option>
+                                    {sortTypesArr.map((sortType) => (
+                                        <option key={sortType.value} value={sortType.value}>{sortType.name}</option>
+                                    ))}
                                 </select>
                             </label>
                         </div>
@@ -97,9 +99,9 @@ export default function Locations(){
                                     value={filterType}
                                     onChange={(e) => setFilterType(e.target.value as DateFilter)}
                                 >
-                                    <option value="all">All</option>
-                                    <option value="new">New</option>
-                                    <option value="old">Old</option>
+                                    {filtersArr.map((filter) => (
+                                        <option key={filter.value} value={filter.value}>{filter.name}</option>
+                                    ))}
                                 </select>
                             </p>
                             
@@ -122,10 +124,7 @@ export default function Locations(){
 
                 <div className="w-full lg:w-auto">
                     {points && (
-                        <img
-                            src={mapUrl}
-                            className="w-full max-w-[450px] h-auto rounded-2xl mx-auto"
-                        />
+                        <Map points={points} mapUrl={mapUrl}/>
                     )}
                 </div>
            </div>
