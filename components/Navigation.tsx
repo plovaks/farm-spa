@@ -5,6 +5,16 @@ import profile from "../src/assets/profile.png";
 import { useGetGroceriesQuery } from "../src/store/productsApi";
 import { useState } from "react";
 
+
+const navLinks = [
+    {to: '/', name: 'Home'},
+    {to: '/locations', name: 'Locations'},
+    {to: '/contacts', name: 'Contacts'},
+    {to: '/shop', name: 'Shop'},
+    {to: '/wallet', name: 'Wallet'}
+
+]
+
 export default function Navigation() {
     const cartItems = useSelector((state: RootState) => state.cart);
     const [showMenu, setShowMenu] = useState<boolean>(false);
@@ -27,39 +37,24 @@ export default function Navigation() {
             </div>
             {showMenu && (
                 <ul className="md:hidden absolute top-full left-0 w-full bg-white rounded-xl shadow-md flex flex-col gap-[1rem] py-[1rem] px-[1.5rem] z-50">
-                    <li><Link to="/" onClick={() => setShowMenu(false)}>Home</Link></li>
-                    <li><Link to="/locations" onClick={() => setShowMenu(false)}>Locations</Link></li>
-                    <li><Link to="/contacts" onClick={() => setShowMenu(false)}>Contacts</Link></li>
-                    <li><Link to="/shop" onClick={() => setShowMenu(false)}>Shop</Link></li>
-                    <li><Link to="/wallet" onClick={() => setShowMenu(false)}>Wallet</Link></li>
+                    {navLinks.map((link) => (
+                        <li key={link.name}>
+                            <Link to={link.to} onClick={() => setShowMenu(false)}>
+                                {link.name}
+                            </Link>
+                        </li>
+                    ))}
                 </ul>
             )}
             <ul className="hidden md:flex gap-[2.5rem]">
-                <li>
-                    <NavLink to="/" className={({ isActive }) => (isActive ? "underline underline-offset-8 decoration-[#68D017]" : "opacity-50")}>
-                        Home
-                    </NavLink>
-                </li>
-                <li>
-                    <NavLink to="/locations" className={({ isActive }) => (isActive ? "underline underline-offset-8 decoration-[#68D017]" : "opacity-50")}>
-                        Locations
-                    </NavLink>
-                </li>
-                <li>
-                    <NavLink to="/contacts" className={({ isActive }) => (isActive ? "underline underline-offset-8 decoration-[#68D017]" : "opacity-50")}>
-                        Contacts
-                    </NavLink>
-                </li>
-                <li>
-                    <NavLink to="/shop" className={({ isActive }) => (isActive ? "underline underline-offset-8 decoration-[#68D017]" : "opacity-50")}>
-                        Shop
-                    </NavLink>
-                </li>
-                <li>
-                    <NavLink to="/wallet" className={({ isActive }) => (isActive ? "underline underline-offset-8 decoration-[#68D017]" : "opacity-50")}>
-                        Wallet
-                    </NavLink>
-                </li>
+                {navLinks.map((link) => (
+                    <li key={link.name}>
+                        <NavLink to={link.to} className={({ isActive }) => (isActive ? "underline underline-offset-8 decoration-[#68D017]" : "opacity-50")}>
+                            {link.name}
+                        </NavLink>
+                    </li>
+                ))}
+                
             </ul>
             <div className="flex items-center gap-[1.5rem] md:gap-[2.5rem]">
                 <Link to="/shop">
