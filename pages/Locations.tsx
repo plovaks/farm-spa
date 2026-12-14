@@ -4,6 +4,8 @@ import { TitleSortOrder, DateFilter } from "../types";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../src/store/store";
 import { addToCart, incrementQuantity, decrementQuantity } from "../src/store/cartSlice";
+import Loading from "../components/Loading";
+import ErrorComponent from "../components/ErrorComponent";
 
 export default function Locations(){
     const dispatch = useDispatch();
@@ -85,21 +87,11 @@ export default function Locations(){
             </div>
 
             {isLoading && (
-                <p className="text-center text-2xl text-[#353640] my-[3rem]">
-                    Loading locations...
-                </p>
+                <Loading/>
             )}
 
             {isError && (
-                <div className="flex flex-col items-center gap-[1rem] my-[3rem]">
-                    <p className="text-xl text-red-600">Failed to load locations</p>
-                    <button
-                        onClick={handleRetry}
-                        className="bg-[#68D017] py-[0.8rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer"
-                    >
-                        Try again
-                    </button>
-                </div>
+                <ErrorComponent tryAgain={handleRetry}/>
             )}
 
            {!isLoading && !isError && (

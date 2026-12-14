@@ -1,6 +1,8 @@
 
 import { useGetGroceriesQuery } from "../src/store/productsApi"
-import { Product } from '../types';
+import Loading from '../components/Loading';
+import ErrorComponent from '../components/ErrorComponent'
+
 
 export default function Home(){
     const {data: products, isLoading, isError, refetch} = useGetGroceriesQuery({limit:3});
@@ -9,27 +11,15 @@ export default function Home(){
         <div className="bg-[#F0FEE2]">
             <div className="mx-auto flex flex-col justify-center items-center max-w-[67rem] gap-[5rem] text-center px-4">
                 <h1 className="font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-[#353640]">Rent your own field, invest in farming, and grow your own vegetables</h1>
-                {/* <button className="bg-[#68D017] py-[1rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer">Let’s start</button> */}
-                
             </div>
 
             <div >
                 {isLoading && (
-                    <p className="text-center text-2xl text-[#353640] mt-[2rem]">
-                        Products are loading...
-                    </p>
+                   <Loading/>
                 )}
 
                 {isError && (
-                    <div className="flex flex-col items-center gap-[1rem] mt-[3rem]">
-                        <p className="text-xl text-red-600">Error loading products</p>
-                        <button
-                            onClick={refetch}
-                            className="bg-[#68D017] py-[1rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer"
-                        >
-                            Try again
-                        </button>
-                    </div>
+                    <ErrorComponent tryAgain={refetch}/>
                 )}
                 <div className="flex flex-col md:flex-row items-center gap-[1.5rem] md:gap-[2.8rem] justify-center px-4 mt-[3rem] md:mt-[9rem]">
                     {products?.map(product => (

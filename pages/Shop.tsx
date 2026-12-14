@@ -5,28 +5,10 @@ import { Link } from "react-router-dom";
 
 export default function Shop(){
     const [showMap, setShowMap] = useState<boolean>(false);
-    const [isError, setIsError] = useState<boolean>(false);
-    const [isLoading, setIsLoading] = useState<boolean>(true);
     const { items, isEmpty, sortType, setSortType, filterType, setFilterType } = useCartItems();
     const points = items.filter((item) => item.location).map((item) => `${item.location!.lng},${item.location!.lat},pm2gnm`).join("~");
     const mapUrl = `https://static-maps.yandex.ru/v1?lang=ru_RU&pt=${points}&apikey=${process.env.YANDEX_API_KEY}`;
 
-     if (isError) {
-        return (
-            <div className="flex flex-col items-center justify-center gap-[1rem] my-[5rem] text-center">
-                <p className="text-xl text-red-600">Failed to load products</p>
-                <button
-                    onClick={() => {
-                        setIsError(false);
-                        setIsLoading(true);
-                    }}
-                    className="bg-[#68D017] py-[0.8rem] px-[2rem] text-[#FFFFFF] font-bold rounded-lg cursor-pointer"
-                >
-                    Try again
-                </button>
-            </div>
-        );
-    }
     if (isEmpty){
         return (
             <div className="flex flex-col  gap-[2rem] text-center my-[2rem]">
@@ -40,13 +22,7 @@ export default function Shop(){
     }
     return (
        <>
-            {isLoading && (
-                <p className="text-center text-2xl text-[#353640] my-[5rem]">
-                    Loading products...
-                </p>
-            )}
-
-            <div className={isLoading ? "hidden" : ""}>
+            <div>
                 <div className="flex flex-wrap justify-center md:justify-end items-center gap-[1rem] md:gap-[2rem] py-[1rem] md:py-[2rem] my-[1rem]">
                 <div>
                     <label>
@@ -110,11 +86,6 @@ export default function Shop(){
                                 <img
                                     src={product.images[0]}
                                     className="w-[12rem] sm:w-[15rem] mx-auto block"
-                                    onLoad={() => setIsLoading(false)}
-                                    onError={() => {
-                                        setIsLoading(false);
-                                        setIsError(true);
-                                    }}
                                 />
                                 <div className="p-[1rem] md:p-[1.8rem] flex flex-col gap-[0.8rem]">
                                     <h2 className="font-medium text-[1.5rem]">{product.title}</h2>
