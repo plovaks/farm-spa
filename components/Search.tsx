@@ -16,7 +16,7 @@ export default function Search({onSearch}:{onSearch: (value: string) => void}) {
                     type="text"
                     ref={inputRef}
                     placeholder="Search by city, country, title"
-                    className="w-full bg-transparent outline-none"
+                    className="w-full bg-transparent outline-none "
                     maxLength={50}
                 />
             </div>

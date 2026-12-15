@@ -1,13 +1,13 @@
 export const filters = {
-    all: 'All',
-    new: 'New',
-    old: 'Old',
+    all: 'all',
+    new: 'new',
+    old: 'old',
 } as const;
 
 export const sortTypes = {
-    all: 'All',
-    asc: 'Ascending order',
-    desc: 'Descending order',
+    all: 'all',
+    asc: 'asc',
+    desc: 'desc',
 } as const;
 
 export type DateFilter = keyof typeof filters;       

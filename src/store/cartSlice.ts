@@ -1,8 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type  {CartItem, ProductWithLocation}  from '../../types';
 
-
-
 const initialState:CartItem[] = [];
 
 const cartSlice = createSlice({

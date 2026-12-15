@@ -31,7 +31,7 @@ export default function Navigation() {
             {showMenu && (
                 <ul className="md:hidden absolute top-full left-0 w-full bg-white rounded-xl shadow-md flex flex-col gap-[1rem] py-[1rem] px-[1.5rem] z-50">
                     {navLinks.map((link) => (
-                        <li key={link.name}>
+                        <li key={link.name} >
                             <Link to={link.to} onClick={hideMenu}>
                                 {link.name}
                             </Link>
@@ -41,7 +41,7 @@ export default function Navigation() {
             )}
             <ul className="hidden md:flex gap-[2.5rem]">
                 {navLinks.map((link) => (
-                    <li key={link.name}>
+                    <li key={link.name} className="hover:text-[#68D017]">
                         <NavLink to={link.to} className={({ isActive }) => (isActive ? "underline underline-offset-8 decoration-[#68D017]" : "opacity-50")}>
                             {link.name}
                         </NavLink>

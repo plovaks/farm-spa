@@ -3,7 +3,7 @@ import placeholder from "../src/assets/placeholder.png"
 
 export default function CartItem({product} : {product:CartItem}) {
     return (
-        <div className="bg-[#F1F1F1] rounded-2xl">
+        <div className="bg-[#F1F1F1] rounded-2xl cursor-pointer hover:shadow-2xl">
             <img
                 src={ product.images[0] ?? placeholder}
                 className="w-[12rem] sm:w-[15rem] mx-auto block mt-10"

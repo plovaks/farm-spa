@@ -73,8 +73,8 @@ export default function Locations(){
             )}
 
            {!isLoading && !isError && (
-           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-[2rem] lg:gap-[6rem] justify-center px-4">
-                <div>
+           <div className="flex flex-col lg:flex-row items-stretch w-full max-w-[120rem] mx-auto gap-[2rem] lg:gap-[3rem] px-4">
+                <div className="w-full lg:w-1/2 flex flex-col">
                     <div className="flex flex-wrap items-center justify-between gap-[1rem] mb-[1rem]">
                         <div>
                             <label>Sort by 
@@ -109,7 +109,7 @@ export default function Locations(){
                         
                         
                     </div>
-                    <div className="flex flex-col gap-[1.5rem] max-h-[30rem] overflow-y-auto px-[0.5rem] w-full lg:w-auto">
+                    <div className="flex flex-col gap-[1.5rem] h-[26rem] overflow-y-auto pr-[0.5rem] w-full">
                         {filteredItems?.map((product) => {
                             const cartItem = cart.find((item) => item.id === product.id)
                             return (
@@ -122,7 +122,7 @@ export default function Locations(){
                     </div>
                 </div>
 
-                <div className="w-full lg:w-auto">
+                <div className="w-full lg:w-1/2 h-[26rem] lg:h-auto">
                     {points && (
                         <Map points={points} mapUrl={mapUrl}/>
                     )}

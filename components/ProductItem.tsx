@@ -22,7 +22,7 @@ export default function ProductItem({product, cartItem} : {product: ProductWithL
         <div>
             <img
                 src={ product.images[0] ?? placeholder}
-                className="mt-10 bg-[#F0FEE2] overflow-hidden w-full h-[16rem] md:h-[25rem] object-cover"
+                className="bg-[#F0FEE2] w-full h-[14rem] md:h-[18rem] object-contain p-2"
             />
             <div className="flex items-end justify-between mt-[1.5rem]">
                 <div>
@@ -31,7 +31,7 @@ export default function ProductItem({product, cartItem} : {product: ProductWithL
                 </div>
                 {!cartItem ? (
                     <button
-                        className="border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[2.5rem] font-medium cursor-pointer"
+                        className="border-[#68D017] border-2 rounded-lg py-[0.5rem] px-[2.5rem] font-medium cursor-pointer transition-all duration-200 hover:scale-105"
                         onClick={handleAddToCart}
                         disabled={product.stock === 0}
                     >
